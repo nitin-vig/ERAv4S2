@@ -1,0 +1,13 @@
+[project]
+name = "erav4s2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = "==3.12.7"
+dependencies = [
+    "flask>=3.0.0",
+    "matplotlib>=3.10.6",
+    "numpy==1.26.4",
+    "torch==2.2.2",
+    "torchvision==0.17.2",
+]

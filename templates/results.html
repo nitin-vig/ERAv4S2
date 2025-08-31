@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>CNN Step by Step</h2>
+
+    <p><strong>Input Image:</strong></p>
+    <img src="{{ url_for('static', filename='uploads/' + results['input'].split('/')[-1]) }}" width="150"><br><br>
+
+    <h3>Convolutions (Feature Extraction)</h3>
+    <p>Convolutions use small filters (kernels) that slide over the image to detect patterns such as edges, textures, or shapes.</p>
+    <div style="display:flex; gap:20px;">
+      {% for name, file in results['conv'].items() %}
+        <div style="text-align:center;">
+          <p>{{ name|capitalize }} Filter</p>
+          <img src="{{ url_for('static', filename='results/' + file) }}" width="150"><br>
+          {% if name == 'edge' %}
+            <small>Highlights horizontal edges.</small>
+          {% elif name == 'blur' %}
+            <small>Smooths the image by averaging nearby pixels.</small>
+          {% elif name == 'sharpen' %}
+            <small>Enhances details and contrast.</small>
+          {% elif name == 'random' %}
+            <small>A random filter (like what CNNs learn automatically).</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <h3>ReLU Activation</h3>
+    <p>ReLU (Rectified Linear Unit) replaces negative values with zero. This makes the network non-linear so it can learn complex patterns.</p>
+    <img src="{{ url_for('static', filename='results/' + results['relu']) }}" width="200">
+
+    <h3>Max Pooling</h3>
+    <p>Pooling reduces the size of the feature map by keeping only the strongest values (features). This makes the network faster and more robust.</p>
+    <img src="{{ url_for('static', filename='results/' + results['pool']) }}" width="200">
+
+    <h3>Batch Normalization</h3>
+    <p>Normalization keeps the values balanced (mean 0, variance 1). This helps stabilize and speed up training.</p>
+    <img src="{{ url_for('static', filename='results/' + results['bn']) }}" width="200">
+
+    <h3>Fully Connected Layer</h3>
+    <p>At the end, the 2D feature maps are flattened into a 1D vector and passed through fully connected layers, which combine all features to make a final prediction (e.g., classification into categories).</p>
+    <img src="{{ url_for('static', filename='results/' + results['fc']) }}" width="300">
+  </body>
+</html>

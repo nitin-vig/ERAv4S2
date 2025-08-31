@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CNN vs FC Layer Comparison</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        .upload-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .model-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        .model-section.fc {
+            border-left-color: #28a745;
+        }
+        .model-section.cnn {
+            border-left-color: #dc3545;
+        }
+        .layer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .layer-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        .layer-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 3px;
+        }
+        .layer-item h4 {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .comparison-overview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .comparison-overview img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .explanation {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .technical-details {
+            background: #e8f4fd;
+            border: 1px solid #bee5eb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .visual-explanation {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .key-difference {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #007bff;
+            border-radius: 5px;
+            width: 300px;
+        }
+        input[type="submit"] {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        input[type="submit"]:hover {
+            background: #0056b3;
+        }
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .stage-number {
+            background: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+        .stage-number.cnn {
+            background: #dc3545;
+        }
+        .stage-number.fc {
+            background: #28a745;
+        }
+        .architecture-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .architecture-section img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 CNN vs Fully Connected Layer Comparison</h1>
+        
+        <div class="upload-section">
+            <h2>📤 Upload an Image to Compare</h2>
+            <form method="post" enctype="multipart/form-data">
+                <input type="file" name="image" accept="image/*" required>
+                <br>
+                <input type="submit" value="Analyze Both Models">
+            </form>
+        </div>
+
+        {% if cnn_results and fc_results %}
+            <div class="architecture-section">
+                <h2>🏗️ Architecture Comparison</h2>
+                <div class="explanation" style="background: rgba(255,255,255,0.2); color: white;">
+                    <strong>Network Structures:</strong> This diagram shows the complete architectures of both CNN and FC networks side by side, highlighting key differences in layer types, dimensions, and parameter counts.
+                </div>
+                {% if architecture_comparison %}
+                    <img src="{{ url_for('static', filename='results/' + architecture_comparison) }}" alt="Architecture Comparison">
+                {% endif %}
+                <div class="key-difference" style="background: rgba(255,255,255,0.2); color: white;">
+                    <strong>Key Architectural Differences:</strong>
+                    <ul>
+                        <li><strong>CNN:</strong> Convolution + Pooling layers preserve spatial information (~50K parameters)</li>
+                        <li><strong>FC:</strong> Only fully connected layers, spatial information lost (~2M parameters)</li>
+                        <li><strong>Weight Sharing:</strong> CNN uses shared filters, FC connects every input to every neuron</li>
+                        <li><strong>Translation Invariance:</strong> CNN is robust to shifts, FC is position-sensitive</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="comparison-overview">
+                <h2>📊 Side-by-Side Comparison</h2>
+                <p>This visualization shows how the same input image is processed differently by CNN and FC layers. Notice how CNN preserves spatial information while FC flattens everything.</p>
+                {% if comparison_img %}
+                    <img src="{{ url_for('static', filename='results/' + comparison_img) }}" alt="Layer Comparison">
+                {% endif %}
+            </div>
+
+            <div class="comparison-grid">
+                <!-- CNN Model Section -->
+                <div class="model-section cnn">
+                    <h2>🔴 Convolutional Neural Network (CNN)</h2>
+                    <div class="explanation">
+                        <strong>Key Characteristics:</strong>
+                        <ul>
+                            <li>Preserves spatial structure</li>
+                            <li>Detects local features (edges, textures, patterns)</li>
+                            <li>Uses weight sharing (fewer parameters)</li>
+                            <li>Translation invariant</li>
+                        </ul>
+                    </div>
+
+                    <h3><span class="stage-number cnn">1</span>Input Image</h3>
+                    <div class="technical-details">
+                        <strong>Processing:</strong> Image is normalized and prepared for convolution operations.
+                    </div>
+                    <img src="{{ url_for('static', filename='uploads/' + cnn_results['input'].split('/')[-1]) }}" width="120">
+
+                    <h3><span class="stage-number cnn">2</span>Convolution Layer 1</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Applies 8 learned filters to detect basic features like edges and textures.
+                    </div>
+                    <div class="technical-details">
+                        <strong>Technical Details:</strong>
+                        <ul>
+                            <li>8 filters of size 3x3</li>
+                            <li>Maintains spatial dimensions (28x28)</li>
+                            <li>Each filter detects different patterns</li>
+                            <li>Weight sharing reduces parameters</li>
+                        </ul>
+                    </div>
+                    <div class="visual-explanation">
+                        <strong>What you're seeing:</strong> Each feature map shows where specific patterns (edges, corners, textures) are detected in the image.
+                    </div>
+                    <div class="layer-grid">
+                        {% for file in cnn_results['conv1'] %}
+                            <div class="layer-item">
+                                <img src="{{ url_for('static', filename='results/' + file) }}" alt="Conv1">
+                                <h4>Feature Map {{ loop.index }}</h4>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <h3><span class="stage-number cnn">3</span>Conv1 + ReLU Activation</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Removes negative values, keeping only positive activations.
+                    </div>
+                    <div class="visual-explanation">
+                        <strong>What you're seeing:</strong> Dark areas (zeros) show where negative activations were clipped.
+                    </div>
+                    <div class="layer-grid">
+                        {% for file in cnn_results['conv1_relu'] %}
+                            <div class="layer-item">
+                                <img src="{{ url_for('static', filename='results/' + file) }}" alt="Conv1 ReLU">
+                                <h4>ReLU {{ loop.index }}</h4>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <h3><span class="stage-number cnn">4</span>Conv1 + Pooling</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Reduces spatial dimensions by taking maximum values in 2x2 windows.
+                    </div>
+                    <div class="technical-details">
+                        <strong>Benefits:</strong>
+                        <ul>
+                            <li>Reduces computational cost</li>
+                            <li>Makes network translation invariant</li>
+                            <li>Preserves important features</li>
+                        </ul>
+                    </div>
+                    <div class="layer-grid">
+                        {% for file in cnn_results['conv1_pool'] %}
+                            <div class="layer-item">
+                                <img src="{{ url_for('static', filename='results/' + file) }}" alt="Conv1 Pool">
+                                <h4>Pool {{ loop.index }}</h4>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <h3><span class="stage-number cnn">5</span>Convolution Layer 2</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Applies 16 filters to detect more complex patterns by combining basic features.
+                    </div>
+                    <div class="visual-explanation">
+                        <strong>What you're seeing:</strong> These feature maps show higher-level patterns that combine multiple basic features.
+                    </div>
+                    <div class="layer-grid">
+                        {% for file in cnn_results['conv2'] %}
+                            <div class="layer-item">
+                                <img src="{{ url_for('static', filename='results/' + file) }}" alt="Conv2">
+                                <h4>Feature Map {{ loop.index }}</h4>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <h3><span class="stage-number cnn">6</span>Conv2 + Pooling</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Further reduces spatial dimensions to 7x7.
+                    </div>
+                    <div class="layer-grid">
+                        {% for file in cnn_results['conv2_pool'] %}
+                            <div class="layer-item">
+                                <img src="{{ url_for('static', filename='results/' + file) }}" alt="Conv2 Pool">
+                                <h4>Pool {{ loop.index }}</h4>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <h3><span class="stage-number cnn">7</span>Fully Connected Layer</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Flattens spatial features and combines them for classification.
+                    </div>
+                    <div class="technical-details">
+                        <strong>Parameters:</strong> 784 × 128 + 128 = 100,480 parameters
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + cnn_results['fc1']) }}" alt="CNN FC1">
+                        <h4>128 Neurons</h4>
+                    </div>
+
+                    <h3><span class="stage-number cnn">8</span>Final Predictions</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Outputs probability scores for each digit class.
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + cnn_results['fc2']) }}" alt="CNN Predictions">
+                        <h4>10 Classes (0-9)</h4>
+                    </div>
+                </div>
+
+                <!-- FC Model Section -->
+                <div class="model-section fc">
+                    <h2>🟢 Fully Connected Network (FC)</h2>
+                    <div class="explanation">
+                        <strong>Key Characteristics:</strong>
+                        <ul>
+                            <li>Flattens spatial information</li>
+                            <li>Connects every input to every neuron</li>
+                            <li>More parameters (no weight sharing)</li>
+                            <li>Position sensitive</li>
+                        </ul>
+                    </div>
+
+                    <h3><span class="stage-number fc">1</span>Input Image</h3>
+                    <div class="technical-details">
+                        <strong>Processing:</strong> Same input image, but will be flattened immediately.
+                    </div>
+                    <img src="{{ url_for('static', filename='uploads/' + fc_results['input'].split('/')[-1]) }}" width="120">
+
+                    <h3><span class="stage-number fc">2</span>Flattened Input</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Immediately flattens the 2D image into a 1D vector, losing all spatial information.
+                    </div>
+                    <div class="technical-details">
+                        <strong>Technical Details:</strong>
+                        <ul>
+                            <li>28x28 image → 784 values</li>
+                            <li>Spatial relationships lost</li>
+                            <li>Position of each pixel matters</li>
+                            <li>No weight sharing</li>
+                        </ul>
+                    </div>
+                    <div class="visual-explanation">
+                        <strong>What you're seeing:</strong> A bar chart showing the intensity of each pixel in the flattened image. Notice how spatial structure is completely lost.
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + fc_results['input_flat']) }}" alt="Flattened Input">
+                        <h4>784 Pixels</h4>
+                    </div>
+
+                    <h3><span class="stage-number fc">3</span>FC Layer 1</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Connects every input pixel to every neuron in the first layer.
+                    </div>
+                    <div class="technical-details">
+                        <strong>Parameters:</strong> 784 × 512 + 512 = 401,920 parameters
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + fc_results['fc1']) }}" alt="FC1">
+                        <h4>512 Neurons</h4>
+                    </div>
+
+                    <h3><span class="stage-number fc">4</span>FC1 + ReLU Activation</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Applies ReLU activation to remove negative values.
+                    </div>
+                    <div class="visual-explanation">
+                        <strong>What you're seeing:</strong> Bars show activation values after ReLU. Zero bars indicate neurons that were deactivated.
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + fc_results['fc1_relu']) }}" alt="FC1 ReLU">
+                        <h4>512 Neurons (ReLU)</h4>
+                    </div>
+
+                    <h3><span class="stage-number fc">5</span>FC Layer 2</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Further reduces dimensionality while learning complex combinations.
+                    </div>
+                    <div class="technical-details">
+                        <strong>Parameters:</strong> 512 × 256 + 256 = 131,328 parameters
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + fc_results['fc2']) }}" alt="FC2">
+                        <h4>256 Neurons</h4>
+                    </div>
+
+                    <h3><span class="stage-number fc">6</span>FC2 + ReLU Activation</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Another ReLU activation layer.
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + fc_results['fc2_relu']) }}" alt="FC2 ReLU">
+                        <h4>256 Neurons (ReLU)</h4>
+                    </div>
+
+                    <h3><span class="stage-number fc">7</span>FC Layer 3</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Final hidden layer before classification.
+                    </div>
+                    <div class="technical-details">
+                        <strong>Parameters:</strong> 256 × 128 + 128 = 32,896 parameters
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + fc_results['fc3']) }}" alt="FC3">
+                        <h4>128 Neurons</h4>
+                    </div>
+
+                    <h3><span class="stage-number fc">8</span>Final Predictions</h3>
+                    <div class="explanation">
+                        <strong>What it does:</strong> Outputs probability scores for each digit class.
+                    </div>
+                    <div class="layer-item">
+                        <img src="{{ url_for('static', filename='results/' + fc_results['fc4']) }}" alt="FC Predictions">
+                        <h4>10 Classes (0-9)</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-difference">
+                <h3>🔍 Key Differences Explained</h3>
+                <div class="explanation">
+                    <strong>Spatial Information:</strong>
+                    <ul>
+                        <li><strong>CNN:</strong> Preserves spatial relationships through feature maps, maintaining 2D structure</li>
+                        <li><strong>FC:</strong> Flattens everything into 1D, losing all spatial information</li>
+                    </ul>
+                </div>
+                <div class="explanation">
+                    <strong>Feature Detection:</strong>
+                    <ul>
+                        <li><strong>CNN:</strong> Detects local patterns (edges, textures) in specific regions</li>
+                        <li><strong>FC:</strong> Combines all input information globally without spatial awareness</li>
+                    </ul>
+                </div>
+                <div class="explanation">
+                    <strong>Parameter Efficiency:</strong>
+                    <ul>
+                        <li><strong>CNN:</strong> Uses weight sharing, requiring ~50K parameters</li>
+                        <li><strong>FC:</strong> No weight sharing, requiring ~2M parameters</li>
+                    </ul>
+                </div>
+                <div class="explanation">
+                    <strong>Translation Invariance:</strong>
+                    <ul>
+                        <li><strong>CNN:</strong> Robust to input translations due to convolution and pooling</li>
+                        <li><strong>FC:</strong> Sensitive to position changes, requires exact pixel positions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3>🎓 Why CNNs Are Better for Images</h3>
+                <ul>
+                    <li><strong>Efficiency:</strong> CNNs use fewer parameters while achieving better performance</li>
+                    <li><strong>Robustness:</strong> Translation invariant, works regardless of where features appear</li>
+                    <li><strong>Hierarchical Learning:</strong> Builds complex features from simple ones</li>
+                    <li><strong>Spatial Awareness:</strong> Understands spatial relationships in images</li>
+                    <li><strong>Scalability:</strong> Performance scales better with image size</li>
+                </ul>
+            </div>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>
